@@ -79,7 +79,7 @@ async function save() {
           <v-alert v-if="form.message" type="error" role="alert" class="mb-5">{{ form.message }}</v-alert>
           <SelectField v-model="form.values.estado" name="estado" :items="estados.filter(item => item.value !== 'PENDIENTE')" label="Estado a asignar *" :error-messages="form.errors.estado" :disabled="form.busy" />
           <v-textarea v-model="form.values.observaciones" name="observaciones" :label="form.values.estado === 'RECHAZADO' ? 'Observaciones o motivo de rechazo *' : 'Observaciones (opcional)'"
-            maxlength="2000" counter :error-messages="form.errors.observaciones" :disabled="form.busy" />
+            maxlength="500" counter :error-messages="form.errors.observaciones" :disabled="form.busy" />
         </div>
         <v-alert v-else-if="selected.observaciones" type="info" class="mt-5"><strong>Observaciones</strong><p class="preserve-lines">{{ selected.observaciones }}</p></v-alert>
       </v-card-text><v-card-actions><v-spacer /><v-btn :disabled="form.busy" @click="selected = null">{{ selected.estado === 'PENDIENTE' ? 'Cancelar' : 'Cerrar' }}</v-btn>

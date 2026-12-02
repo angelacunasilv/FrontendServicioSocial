@@ -15,7 +15,7 @@ const error = ref('');
 let original: Record<string, string> = {};
 const fields: Campo[] = [
   { key: 'nombre', label: 'Nombre', maxlength: 100, autocomplete: 'given-name' },
-  { key: 'apellidos', label: 'Apellidos', maxlength: 120, autocomplete: 'family-name' },
+  { key: 'apellidos', label: 'Apellidos', maxlength: 100, autocomplete: 'family-name' },
   { key: 'telefono', label: 'Número de teléfono', maxlength: 24, autocomplete: 'tel', optional: true, full: true },
   { key: 'contrasenaActual', label: 'Contraseña actual', kind: 'password', autocomplete: 'current-password', full: true },
   { key: 'nuevaContrasena', label: 'Nueva contraseña', kind: 'password', optional: true, hint: 'Al menos 12 caracteres.', maxlength: 128 },

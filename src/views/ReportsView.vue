@@ -16,7 +16,7 @@ const fields: Campo[] = [
     { title: 'Reporte bimestral 1', value: '1' }, { title: 'Reporte bimestral 2', value: '2' },
     { title: 'Reporte bimestral 3', value: '3' }, { title: 'Informe final', value: 'final' },
   ] },
-  { key: 'periodo', label: 'Periodo del programa', optional: true, maxlength: 32, hint: 'Déjalo vacío para consultar todos los periodos.' },
+  { key: 'periodo', label: 'Periodo del programa', optional: true, maxlength: 6, hint: 'Déjalo vacío para consultar todos los periodos.' },
 ];
 const applied = ref<{ reporte: string; periodo?: unknown } | null>(null);
 const rows = ref<Faltante[]>([]);

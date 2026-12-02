@@ -13,7 +13,7 @@ const result = ref<{ totalAsistentes: number; curso: { id: number; periodo: stri
 const message = ref('');
 const fields: Campo[] = [
   { key: 'fechaCurso', label: 'Fecha del curso', kind: 'date' },
-  { key: 'periodo', label: 'Periodo', maxlength: 32, hint: 'Ejemplo 2026-2.' },
+  { key: 'periodo', label: 'Periodo', maxlength: 6, hint: 'Formato AAAA-1 o AAAA-2. Ejemplo 2026-2.' },
 ];
 async function submit() {
   if (form.busy) return;

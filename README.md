@@ -59,9 +59,14 @@ Las cuentas las crea el administrador. No hay credenciales públicas de acceso.
 | Vinculación | Consulta de expedientes y emisión de constancias. |
 | Administrador | Altas, edición, bajas y reactivación de usuarios. |
 
-Para habilitar a un alumno, Servicio Social entra a **Curso de inducción**
-y carga su número de control en una lista CSV o XLSX. Después, el alumno
-puede elegir un programa con cupo. El periodo puede escribirse como `2026-2`.
+Al inicio de la vista del alumno está el botón **Registrar asistencia al curso
+de inducción**, que abre el Google Forms compartido para registrar su asistencia.
+La Oficina de Servicio Social valida la participación y carga los números de
+control desde **Curso de inducción**, usando una lista CSV o XLSX. Después,
+el alumno puede elegir un programa con cupo.
+
+El periodo tiene 6 caracteres con formato `AAAA-1` o `AAAA-2`, como `2026-2`.
+Los nombres y campos similares tienen un máximo de 100 caracteres.
 
 Los formularios muestran campos obligatorios y errores de validación.
 Zod valida datos antes de enviarlos; el backend vuelve a revisar permisos,

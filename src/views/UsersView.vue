@@ -36,13 +36,13 @@ const form = useForm(usuarioSchema, {});
 const fields = computed<Campo[]>(() => [
   { key: 'identificador', label: 'Número de control o ID de usuario', maxlength: 32 },
   { key: 'rol', label: 'Rol institucional', kind: 'select', items: roles },
-  { key: 'nombreCompleto', label: 'Nombre completo', maxlength: 221, full: true, autocomplete: 'name' },
+  { key: 'nombreCompleto', label: 'Nombre completo', maxlength: 100, full: true, autocomplete: 'name' },
   { key: 'correo', label: 'Correo institucional', kind: 'email', maxlength: 254, full: true, autocomplete: 'email' },
   ...(form.values.rol === 'ALU' ? [
-    { key: 'carrera', label: 'Carrera', maxlength: 120, optional: true },
+    { key: 'carrera', label: 'Carrera', maxlength: 100, optional: true },
     { key: 'semestre', label: 'Semestre', kind: 'number' as const, min: 1, max: 20, optional: true },
-    { key: 'planEstudios', label: 'Plan de estudios', maxlength: 120, optional: true, full: true },
-  ] : [{ key: 'departamento', label: 'Departamento', maxlength: 120, optional: true, full: true }]),
+    { key: 'planEstudios', label: 'Plan de estudios', maxlength: 100, optional: true, full: true },
+  ] : [{ key: 'departamento', label: 'Departamento', maxlength: 100, optional: true, full: true }]),
   { key: 'contrasena', label: editing.value ? 'Nueva contraseña' : 'Contraseña de acceso', kind: 'password', maxlength: 128, optional: true,
     full: true, hint: editing.value ? 'Completa este campo para cambiar la clave. Mínimo 12 caracteres.' : 'Si se omite, se genera una clave que se mostrará una sola vez.' },
 ]);

@@ -28,26 +28,26 @@ export const fecha = (value: string) => new Intl.DateTimeFormat('es-MX', {
 }).format(new Date(value));
 
 export const camposContacto: Campo[] = [
-  { key: 'area', label: 'Área o departamento', maxlength: 160, full: true },
-  { key: 'nombreTitular', label: 'Nombre de la persona titular', maxlength: 160 },
-  { key: 'puestoTitular', label: 'Puesto de la persona titular', maxlength: 160 },
-  { key: 'nombreResponsable', label: 'Nombre de la persona responsable', maxlength: 160 },
-  { key: 'puestoResponsable', label: 'Puesto de la persona responsable', maxlength: 160 },
-  { key: 'actividades', label: 'Actividades a realizar', kind: 'textarea', maxlength: 4000, full: true },
+  { key: 'area', label: 'Área o departamento', maxlength: 100, full: true },
+  { key: 'nombreTitular', label: 'Nombre de la persona titular', maxlength: 100 },
+  { key: 'puestoTitular', label: 'Puesto de la persona titular', maxlength: 100 },
+  { key: 'nombreResponsable', label: 'Nombre de la persona responsable', maxlength: 100 },
+  { key: 'puestoResponsable', label: 'Puesto de la persona responsable', maxlength: 100 },
+  { key: 'actividades', label: 'Actividades a realizar', kind: 'textarea', maxlength: 1000, full: true },
   { key: 'telefono', label: 'Teléfono de contacto', maxlength: 24, autocomplete: 'tel' },
   { key: 'correo', label: 'Correo de contacto', kind: 'email', maxlength: 254, autocomplete: 'email' },
-  { key: 'domicilio', label: 'Domicilio', maxlength: 300, full: true, autocomplete: 'street-address' },
+  { key: 'domicilio', label: 'Domicilio', maxlength: 200, full: true, autocomplete: 'street-address' },
 ];
 export const camposInterno: Campo[] = [
-  { key: 'nombreProyecto', label: 'Nombre del proyecto', maxlength: 200, full: true },
+  { key: 'nombreProyecto', label: 'Nombre del proyecto', maxlength: 100, full: true },
   ...camposContacto,
-  { key: 'objetivo', label: 'Objetivo', kind: 'textarea', maxlength: 2000, full: true },
+  { key: 'objetivo', label: 'Objetivo', kind: 'textarea', maxlength: 500, full: true },
   { key: 'cupo', label: 'Cupo total del programa', kind: 'number', min: 1, max: 100000 },
-  { key: 'horario', label: 'Horario requerido', maxlength: 160 },
-  { key: 'periodo', label: 'Periodo', optional: true, maxlength: 32, hint: 'Ejemplo 2026-2. Se asigna el periodo actual si se omite.' },
+  { key: 'horario', label: 'Horario requerido', maxlength: 100 },
+  { key: 'periodo', label: 'Periodo', optional: true, maxlength: 6, hint: 'Formato AAAA-1 o AAAA-2. Ejemplo 2026-2. Se asigna el periodo actual si se omite.' },
 ];
 export const camposExterno: Campo[] = [
-  { key: 'nombreEmpresa', label: 'Nombre de la empresa o dependencia', maxlength: 200, full: true },
+  { key: 'nombreEmpresa', label: 'Nombre de la empresa o dependencia', maxlength: 100, full: true },
   ...camposContacto.map(campo => campo.key === 'correo' ? {
     ...campo, hint: 'Correo de la persona o institución que ofrece el servicio social. Ejemplo: contacto@empresa.com.',
   } : campo),

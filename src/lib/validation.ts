@@ -11,6 +11,7 @@ export const correoInstitucional = correo.refine(
   'Ingrese un correo institucional válido',
 );
 export const identificador = texto(32).toUpperCase().regex(/^[A-Z0-9][A-Z0-9._-]*$/, 'Identificador inválido');
+export const periodoSchema = texto(6).regex(/^[0-9]{4}-[12]$/, 'Ingrese un periodo con formato AAAA-1 o AAAA-2, por ejemplo 2026-2');
 const telefono = texto(24).regex(/^\+?[\d() -]{7,24}$/, 'Teléfono inválido')
   .refine(value => { const digits = value.replace(/\D/g, '').length; return digits >= 7 && digits <= 15; }, 'Teléfono inválido');
 const password = z.string(requerido).min(1, requerido).max(128, 'El máximo es de 128 caracteres')
@@ -32,30 +33,32 @@ export const resetSchema = z.object({
   path: ['confirmarContrasena'], message: 'Las contraseñas no coinciden',
 });
 export const perfilSchema = z.object({
-  nombre: texto(100), apellidos: z.string().trim().max(120), telefono: opcional(telefono),
+  nombre: texto(100), apellidos: texto(100).or(z.literal('')), telefono: opcional(telefono),
   contrasenaActual: password, nuevaContrasena: opcional(nuevaPassword), confirmarContrasena: opcional(password),
+}).refine(data => [data.nombre, data.apellidos].filter(Boolean).join(' ').length <= 100, {
+  path: ['apellidos'], message: 'El nombre completo no debe superar los 100 caracteres',
 }).refine(data => data.nuevaContrasena === data.confirmarContrasena, {
   path: ['confirmarContrasena'], message: 'Las contraseñas no coinciden',
 });
 const datosUsuario = {
-  identificador, nombreCompleto: texto(221), correo: correoInstitucional,
+  identificador, nombreCompleto: texto(100), correo: correoInstitucional,
   rol: z.enum(['ALU', 'JSS', 'JDV', 'ADM'], requerido),
-  contrasena: opcional(nuevaPassword), carrera: opcional(texto(120)),
-  semestre: opcional(entero(1, 20)), planEstudios: opcional(texto(120)), departamento: opcional(texto(120)),
+  contrasena: opcional(nuevaPassword), carrera: opcional(texto(100)),
+  semestre: opcional(entero(1, 20)), planEstudios: opcional(texto(100)), departamento: opcional(texto(100)),
 };
 export const usuarioSchema = z.object(datosUsuario);
 const contacto = {
-  area: texto(160), nombreTitular: texto(160), puestoTitular: texto(160),
-  nombreResponsable: texto(160), puestoResponsable: texto(160),
-  actividades: texto(4000), telefono, correo, domicilio: texto(300),
+  area: texto(100), nombreTitular: texto(100), puestoTitular: texto(100),
+  nombreResponsable: texto(100), puestoResponsable: texto(100),
+  actividades: texto(1000), telefono, correo, domicilio: texto(200),
 };
 export const internoSchema = z.object({
-  ...contacto, nombreProyecto: texto(200), objetivo: texto(2000), horario: texto(160),
-  cupo: entero(1, 100000, 'El cupo debe ser mayor a 0'), periodo: opcional(texto(32)),
+  ...contacto, nombreProyecto: texto(100), objetivo: texto(500), horario: texto(100),
+  cupo: entero(1, 100000, 'El cupo debe ser mayor a 0'), periodo: opcional(periodoSchema),
 });
-export const externoSchema = z.object({ ...contacto, nombreEmpresa: texto(200) });
+export const externoSchema = z.object({ ...contacto, nombreEmpresa: texto(100) });
 export const revisionSchema = z.object({
-  estado: z.enum(['ACEPTADO', 'RECHAZADO'], requerido), observaciones: z.string().trim().max(2000),
+  estado: z.enum(['ACEPTADO', 'RECHAZADO'], requerido), observaciones: z.string().trim().max(500),
 }).superRefine((value, ctx) => {
   if (value.estado === 'RECHAZADO' && !value.observaciones) {
     ctx.addIssue({ code: 'custom', path: ['observaciones'], message: 'El apartado de observaciones no puede estar vacío' });
@@ -78,7 +81,7 @@ export const documentoSchema = z.discriminatedUnion('tipo', [
 } });
 export const plantillaSchema = z.object({ tipo: z.enum(tipos, requerido), archivo: pdfSchema });
 export const asistenciaSchema = z.object({
-  periodo: texto(32), fechaCurso: texto(10).pipe(z.iso.date({ error: 'Ingrese una fecha válida' })),
+  periodo: periodoSchema, fechaCurso: texto(10).pipe(z.iso.date({ error: 'Ingrese una fecha válida' })),
   archivo: archivoRequerido.refine(file => /\.(csv|xlsx)$/i.test(file.name),
     'Formato de archivo no válido. Suba un archivo Excel o CSV')
     .refine(file => file.size > 0, 'El archivo está vacío')
@@ -87,7 +90,7 @@ export const asistenciaSchema = z.object({
 });
 export const buscarAlumnoSchema = z.object({ numeroControl: identificador });
 export const faltantesSchema = z.object({
-  reporte: z.enum(['1', '2', '3', 'final'], requerido), periodo: opcional(texto(32)),
+  reporte: z.enum(['1', '2', '3', 'final'], requerido), periodo: opcional(periodoSchema),
 });
 
 export async function comprobarPdf(file: File) {

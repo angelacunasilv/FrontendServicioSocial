@@ -11,7 +11,7 @@ import { useList } from '../composables/useList';
 import { useForm } from '../composables/useForm';
 import { useEnrollment } from '../composables/useEnrollment';
 import { camposInterno } from '../lib/catalogos';
-import { internoSchema } from '../lib/validation';
+import { internoSchema, periodoSchema } from '../lib/validation';
 import { request } from '../lib/api';
 import { useAuthStore } from '../stores/auth';
 import { useUiStore } from '../stores/ui';
@@ -19,7 +19,9 @@ import type { Programa, Respuesta } from '../types';
 const auth = useAuthStore();
 const ui = useUiStore();
 const periodo = ref('');
-const list = useList<Programa>('/programas', () => ({ periodo: periodo.value }));
+const periodoAplicado = ref('');
+const periodoError = ref('');
+const list = useList<Programa>('/programas', () => ({ periodo: periodoAplicado.value }));
 const enrollment = useEnrollment();
 const staff = computed(() => auth.usuario?.rol === 'JSS');
 const modal = ref(false);
@@ -30,6 +32,17 @@ const archive = ref<Programa | null>(null);
 const actionBusy = ref(false);
 const actionError = ref('');
 const form = useForm(internoSchema, {});
+function search() {
+  periodoError.value = '';
+  const value = (periodo.value ?? '').trim();
+  if (value) {
+    const result = periodoSchema.safeParse(value);
+    if (!result.success) { periodoError.value = result.error.issues[0].message; return; }
+    periodoAplicado.value = result.data;
+  } else periodoAplicado.value = '';
+  list.page.value = 1;
+  void list.load();
+}
 function openForm(item: Programa | null = null) {
   editing.value = item;
   const source = (item ?? {}) as unknown as Record<string, unknown>;
@@ -84,11 +97,11 @@ async function archiveProgram() {
     {{ enrollment.reason.value }} <router-link v-if="enrollment.expediente.value" to="/expediente">Ver mi expediente</router-link>
   </v-alert>
   <section class="panel">
-    <form class="table-toolbar" @submit.prevent="list.page.value = 1; list.load()">
+    <form class="table-toolbar" novalidate @submit.prevent="search">
       <div><h2>Programas institucionales</h2><p>El folio identifica cada programa.</p></div>
-      <v-text-field v-model="periodo" label="Filtrar por periodo" placeholder="Ej. 2026-2" maxlength="32" clearable hide-details
+      <v-text-field v-model="periodo" label="Filtrar por periodo" placeholder="Ej. 2026-2" maxlength="6" clearable hide-details="auto" :error-messages="periodoError"
         class="toolbar-field" @click:clear="periodo = ''" />
-      <v-btn icon="$refresh" variant="text" aria-label="Actualizar programas" :loading="list.busy.value" @click="list.load" />
+      <v-btn type="submit" icon="$refresh" variant="text" aria-label="Actualizar programas" :loading="list.busy.value" />
     </form>
     <v-progress-linear v-if="list.busy.value" indeterminate color="primary" aria-label="Cargando programas" />
     <v-alert v-if="list.error.value" type="error" class="ma-5" role="alert">{{ list.error.value }}<v-btn variant="text" @click="list.load">Reintentar</v-btn></v-alert>
